@@ -58,3 +58,4 @@ footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px
   .shots > :only-child { margin-inline: auto }
   .extra, .need { grid-template-columns: minmax(0, 1fr) } .extra .side { grid-column: 1; max-width: 290px; margin-inline: auto; width: 100% }
 }
+.promise { margin-top: 18px; color: var(--quiet) }
