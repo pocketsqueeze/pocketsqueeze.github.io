@@ -59,3 +59,5 @@ footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px
   .extra, .need { grid-template-columns: minmax(0, 1fr) } .extra .side { grid-column: 1; max-width: 290px; margin-inline: auto; width: 100% }
 }
 .promise { margin-top: 18px; color: var(--quiet) }
+.paid { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 2px !important; padding: 5px 13px 5px 10px; border: 1px solid #6d6146; border-radius: 9px; color: var(--lamp) !important; font-size: 15px; font-weight: 600; line-height: 1.4 } .paid svg { flex: none } .paid a { color: inherit }
+@media (max-width: 400px) { .paid { font-size: 14px } }
