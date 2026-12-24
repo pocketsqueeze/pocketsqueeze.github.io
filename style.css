@@ -32,7 +32,7 @@ figure { margin: 0 } figcaption { color: var(--quiet); font-size: 15px; line-hei
 .extra .side { grid-column: 2 }
 .need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 60px; margin-top: 26px } .need p { color: var(--quiet) }
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 80px); align-items: center } .pair.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) } .pair ul { margin-top: 18px; padding-left: 20px; color: var(--quiet) } .pair li { margin-top: 6px } .pair li::marker { color: var(--blue) } .pair p + p, .note { margin-top: 22px } .note { color: var(--quiet) }
-.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 26px) } .sister video { width: 100%; border-radius: 12px; border: 1px solid var(--line) }
+.phones { max-width: 300px; margin-inline: auto; width: 100% } .sister video { width: 100%; border-radius: 12px; border: 1px solid var(--line) }
 .extra.nine { grid-template-columns: minmax(0, 1fr) } .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 22px; margin-top: 8px } .wall figcaption { margin-top: 8px; text-align: center }
 /* Help */
 .help { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; padding-block: 44px 80px } .contents { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto }
@@ -61,3 +61,11 @@ footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px
 .promise { margin-top: 18px; color: var(--quiet) }
 .paid { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 2px !important; padding: 5px 13px 5px 10px; border: 1px solid #6d6146; border-radius: 9px; color: var(--lamp) !important; font-size: 15px; font-weight: 600; line-height: 1.4 } .paid svg { flex: none } .paid a { color: inherit }
 @media (max-width: 400px) { .paid { font-size: 14px } }
+/* The phone that turns on its side */
+.turn { display: grid; justify-items: center; gap: 22px } .turn-room { container-type: inline-size; width: 100%; display: grid; place-items: center }
+.turn-phone { --long: min(150cqw, 570px); position: relative; height: var(--long); width: calc(var(--long) * .467); padding: calc(var(--long) * .011); cursor: pointer; transition: transform .8s cubic-bezier(.5, .05, .2, 1) } .turned .turn-phone { transform: rotate(-90deg) scale(var(--fit, 1)) }
+.turn-phone .upright { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s .2s }
+.lying { position: absolute; left: 50%; top: 50%; width: calc(var(--long) * .978); height: calc(var(--long) * .445); transform: translate(-50%, -50%) rotate(90deg); opacity: 0; transition: opacity .35s .2s } .lying video { height: 100%; object-fit: cover; border-radius: 5.4% / 11.6% !important } .turned .lying { opacity: 1 } .turned .upright { opacity: 0 }
+.turn-button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--blue); border-radius: 12px; background: #5ccfff1a; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer } .turn-button:hover { background: #5ccfff33 }
+.turn-button svg { animation: nudge 4s 1.5s ease-in-out 3 } .turned .turn-button svg { animation: none } @keyframes nudge { 0%, 70%, 100% { transform: none } 85% { transform: rotate(-90deg) } }
+@media (prefers-reduced-motion: reduce) { .turn-phone, .turn-phone * { transition: none } .turn-button svg { animation: none } }

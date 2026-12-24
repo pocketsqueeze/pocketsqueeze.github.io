@@ -1,6 +1,14 @@
 // Moving pictures load and play only while on screen. A tap stops or starts one
 const films = Array.from(document.querySelectorAll('video')), start = film => { if (!film.dataset.stopped) film.play().catch(() => {}) }
 const watcher = new IntersectionObserver(entries => entries.forEach(entry => { entry.target.dataset.seen = entry.isIntersecting ? '1' : ''; if (entry.isIntersecting) start(entry.target); else entry.target.pause() }), { rootMargin: '150px 100px' })
-films.forEach(film => { watcher.observe(film); if (!film.closest('a')) film.addEventListener('click', () => { if (film.paused) { film.dataset.stopped = ''; start(film) } else { film.dataset.stopped = '1'; film.pause() } }) })
+films.forEach(film => { watcher.observe(film); if (!film.closest('a, .turn')) film.addEventListener('click', () => { if (film.paused) { film.dataset.stopped = ''; start(film) } else { film.dataset.stopped = '1'; film.pause() } }) })
+// The phone at the top: the button, or a tap on the phone, turns it on its side for the big meters, and back
+const turn = document.querySelector('.turn')
+if (turn) {
+  const room = turn.querySelector('.turn-room'), phone = turn.querySelector('.turn-phone'), button = turn.querySelector('.turn-button'), label = button.querySelector('span'), upright_label = label.textContent
+  const fit = () => phone.style.setProperty('--fit', Math.min(1.15, room.clientWidth / phone.offsetHeight))
+  const flip = () => { const lying = turn.classList.toggle('turned'); button.setAttribute('aria-pressed', lying); label.textContent = lying ? 'Turn it back' : upright_label }
+  fit(); addEventListener('resize', fit); button.addEventListener('click', flip); phone.addEventListener('click', flip)
+}
 // An iPhone in Low Power Mode lets them play only after a touch
 addEventListener('touchend', () => films.forEach(film => { if (film.dataset.seen && film.paused) start(film) }), { once: true })
