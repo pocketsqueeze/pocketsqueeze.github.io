@@ -6,6 +6,6 @@ Your Lyrion library on iPhone and iPad.
 
 - [Help](https://pocketsqueeze.github.io/help.html)
 - [Privacy](https://pocketsqueeze.github.io/privacy.html)
-- [Ask a question or report a problem](https://github.com/pocketsqueeze/pocketsqueeze.github.io/issues)
+- Questions and ideas: pocketsqueeze.app@gmail.com
 
 This repository holds the website. © Insistendo Ltd
