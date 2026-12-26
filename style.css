@@ -69,3 +69,11 @@ footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px
 .turn-button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--blue); border-radius: 12px; background: #5ccfff1a; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer } .turn-button:hover { background: #5ccfff33 }
 .turn-button svg { animation: nudge 4s 1.5s ease-in-out 3 } .turned .turn-button svg { animation: none } @keyframes nudge { 0%, 70%, 100% { transform: none } 85% { transform: rotate(-90deg) } }
 @media (prefers-reduced-motion: reduce) { .turn-phone, .turn-phone * { transition: none } .turn-button svg { animation: none } }
+/* iPhone or iPad pictures */
+[data-device=iphone] .on-ipad, [data-device=ipad] .on-iphone { display: none }
+.devices { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px } .devices button { min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--quiet); font: inherit; font-weight: 600; cursor: pointer } .devices button:hover { color: var(--ink) } .devices button[aria-pressed=true] { color: var(--blue); border-color: var(--blue) }
+.pad video { border-radius: 14px; width: 100% } .section .devices + .trio { margin-top: 0 } .wide > .devices { margin-top: 36px } .topic .devices { justify-content: flex-start; margin: 18px 0 0 -14px } .topic .devices ~ div .shots { margin-top: 18px } .nine .devices { justify-content: flex-start; margin-left: -14px }
+[data-device=ipad] .phones { max-width: none } [data-device=ipad] .trio { gap: 26px } [data-device=ipad] .topic.beside { display: block }
+[data-device=ipad] .trio .pad, [data-device=ipad] .wall .pad, [data-device=ipad] .shots .pad { border-radius: 16px } [data-device=ipad] .trio :is(img, video), [data-device=ipad] .wall video, [data-device=ipad] .shots :is(img, video) { border-radius: 10px }
+@media (min-width: 641px) { [data-device=ipad] .extra:not(.nine) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px clamp(24px, 4vw, 56px) } }
+@media (max-width: 640px) { [data-device=ipad] .trio > * { flex-basis: 86% } [data-device=ipad] .extra .side { max-width: none } }
