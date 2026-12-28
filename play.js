@@ -5,7 +5,7 @@ films.forEach(film => { watcher.observe(film); if (!film.closest('a, .turn')) fi
 // iPhone or iPad pictures: every set has its own pair of buttons, and pressing one changes all the sets. The page moves so that the pressed button stays under the finger
 const device_buttons = Array.from(document.querySelectorAll('.devices button'))
 const showDevice = device => { document.documentElement.dataset.device = device; device_buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.device === device)); dispatchEvent(new Event('resize')) }
-showDevice(document.documentElement.dataset.device === 'ipad' ? 'ipad' : 'iphone')
+showDevice(document.documentElement.dataset.device === 'iphone' ? 'iphone' : 'ipad')
 device_buttons.forEach(button => button.addEventListener('click', () => { const before = button.getBoundingClientRect().top; showDevice(button.dataset.device); scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' }); try { sessionStorage.setItem('device', button.dataset.device) } catch (error) {} }))
 // The phone at the top: the button, or a tap on the phone, turns it on its side for the big meters, and back
 const turn = document.querySelector('.turn')
