@@ -28,7 +28,7 @@ figure { margin: 0 } figcaption { color: var(--quiet); font-size: 15px; line-hei
 .pad-shot { margin-top: 36px }
 .extra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 24px clamp(28px, 7vw, 100px); align-items: center; padding-block: 44px; border-top: 1px solid var(--line) } .extra:first-of-type { margin-top: 40px }
 .extra { font-size: 18px } .extra h3 { font-size: 25px } .extra p { margin-top: 10px; max-width: 34em; color: var(--quiet) } .extra ul { margin-top: 14px; padding-left: 20px; max-width: 34em; color: var(--quiet) } .extra li { margin-top: 5px } .extra li::marker { color: var(--blue) }
-.crop { max-height: 430px; overflow: hidden; border-radius: 40px 40px 0 0 } .crop.foot { display: flex; align-items: flex-end; border-radius: 0 0 40px 40px }
+.crop { max-height: 494px; overflow: hidden; border-radius: 40px 40px 0 0 } .crop.foot { display: flex; align-items: flex-end; border-radius: 0 0 40px 40px }
 .extra .side { grid-column: 2 }
 .need { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 60px; margin-top: 26px } .need p { color: var(--quiet) }
 .pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 80px); align-items: center } .pair.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) } .pair.touches { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) } .pair ul { margin-top: 18px; padding-left: 20px; color: var(--quiet) } .pair li { margin-top: 6px } .pair li::marker { color: var(--blue) } .pair p + p, .note { margin-top: 22px } .note { color: var(--quiet) }
