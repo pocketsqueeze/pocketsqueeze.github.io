@@ -77,3 +77,6 @@ footer { border-top: 1px solid var(--line); color: var(--quiet); font-size: 15px
 [data-device=ipad] .trio .pad, [data-device=ipad] .wall .pad, [data-device=ipad] .shots .pad { border-radius: 16px } [data-device=ipad] .trio :is(img, video), [data-device=ipad] .wall video, [data-device=ipad] .shots :is(img, video) { border-radius: 10px }
 @media (min-width: 641px) { [data-device=ipad] .extra:not(.nine) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px clamp(24px, 4vw, 56px) } }
 @media (max-width: 640px) { [data-device=ipad] .trio > * { flex-basis: 86% } [data-device=ipad] .extra .side { max-width: none } }
+.can { text-align: center; width: 7.5em } td.can { color: var(--blue); font-size: 20px; font-weight: 700; vertical-align: middle }
+/* Phones: each row of the privacy table stacked, instead of four thin columns */
+@media (max-width: 640px) { .scroll thead { display: none } .scroll table, .scroll tbody, .scroll tr, .scroll td { display: block } .scroll tr { padding-block: 14px; border-bottom: 1px solid var(--line) } .scroll td { padding: 0; border: 0 } .scroll td:first-child { font-weight: 600 } td.can { width: auto; text-align: left; margin-top: 4px } td.can:empty { display: none } td.can::after { content: " Can be switched off in Privacy"; font-size: 16px; font-weight: 400 } }
