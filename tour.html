@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quick tour: PocketSqueeze</title>
+<meta name="description" content="What PocketSqueeze does, in under four minutes.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/tab-icon.png">
+<style>html, body { height: 100%; margin: 0; background: #000 } video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain }</style>
+</head>
+<body>
+<video playsinline controls autoplay></video>
+<script>
+const films = ['quick'], asked = new URLSearchParams(location.search), film = films.includes(asked.get('film')) ? asked.get('film') : films[0], shape = ['pad', 'phone'].includes(asked.get('shape')) ? asked.get('shape') : innerWidth > innerHeight ? 'pad' : 'phone'
+const video = document.querySelector('video'); video.poster = `tour/${film}-${shape}.jpg`; video.src = `tour/${film}-${shape}.mp4`
+video.addEventListener('ended', () => window.ReactNativeWebView?.postMessage('ended'))
+video.play().catch(() => {}) // a browser waits for a press
+</script>
+</body>
+</html>
